@@ -1,0 +1,36 @@
+package com.example.newsinshort.data.network
+
+import com.example.newsinshort.data.model.NewsResponse
+import retrofit2.Response
+import retrofit2.http.GET
+import retrofit2.http.Query
+
+interface NewsApiService {
+    
+    @GET("v2/top-headlines")
+    suspend fun getTopHeadlines(
+        @Query("country") country: String = "in",
+        @Query("apiKey") apiKey: String,
+        @Query("page") page: Int = 1,
+        @Query("pageSize") pageSize: Int = 20
+    ): Response<NewsResponse>
+    
+    @GET("v2/top-headlines")
+    suspend fun getTopHeadlinesByCategory(
+        @Query("country") country: String = "in",
+        @Query("category") category: String,
+        @Query("apiKey") apiKey: String,
+        @Query("page") page: Int = 1,
+        @Query("pageSize") pageSize: Int = 20
+    ): Response<NewsResponse>
+    
+    @GET("v2/everything")
+    suspend fun searchNews(
+        @Query("q") query: String,
+        @Query("apiKey") apiKey: String,
+        @Query("page") page: Int = 1,
+        @Query("pageSize") pageSize: Int = 20,
+        @Query("sortBy") sortBy: String = "publishedAt",
+        @Query("language") language: String = "en"
+    ): Response<NewsResponse>
+}
